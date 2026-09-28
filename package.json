@@ -1,0 +1,7 @@
+{
+  "name": "goldenpine-mcp",
+  "version": "4.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Package root so Node treats dist/index.js as ESM. Do not resolve via /workspace/.grok/package.json."
+}
