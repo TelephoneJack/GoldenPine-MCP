@@ -1,21 +1,17 @@
 // tracker.ts - Usage tracking service
-// GoldenPine MCP v4.1.2 - Usage Tracking
+// GoldenPine MCP - Usage Tracking
 import logger from './logger.js';
 class UsageTracker {
-    constructor() {
-        this.responseTimes = [];
-        this.toolCalls = new Map();
-        this.toolErrors = new Map();
-        this.functionAccess = new Map();
-    }
+    responseTimes = [];
+    toolCalls = new Map();
+    toolErrors = new Map();
+    functionAccess = new Map();
     logToolCall(tool, args, responseTime, success, error) {
-        // Update counters
         this.toolCalls.set(tool, (this.toolCalls.get(tool) || 0) + 1);
         if (!success) {
             this.toolErrors.set(tool, (this.toolErrors.get(tool) || 0) + 1);
         }
         this.responseTimes.push(responseTime);
-        // Log event
         const event = {
             timestamp: new Date().toISOString(),
             tool,

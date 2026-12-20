@@ -1,0 +1,5 @@
+//@version=6
+indicator("MAPs.Pro fixture", overlay=true)
+smaFast = ta.sma(close, 14)
+plot(smaFast, "fast", color=color.orange)
+plotshape(ta.crossover(close, smaFast), "cross", shape.triangleup)

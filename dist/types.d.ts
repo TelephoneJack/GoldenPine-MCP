@@ -23,7 +23,7 @@ export interface PineExample {
 export interface PineFunction {
     name: string;
     namespace: string;
-    type: string;
+    type?: string;
     signature: string;
     description: string;
     parameters?: PineParameter[];
@@ -32,6 +32,9 @@ export interface PineFunction {
     examples?: PineExample[];
     related_functions?: string[];
     notes?: string[];
+    usage_context?: string;
+    validation_status?: string;
+    consolidation_metadata?: Record<string, unknown>;
     metadata?: {
         [key: string]: any;
     };
@@ -59,5 +62,28 @@ export interface PineDatabase {
     items?: {
         [key: string]: PineFunction;
     };
+}
+export type DiagnosticSeverity = 'error' | 'warning' | 'info';
+export interface PineDiagnostic {
+    line: number;
+    column?: number;
+    severity: DiagnosticSeverity;
+    code: string;
+    message: string;
+    snippet?: string;
+}
+export interface SconceCard {
+    v: 1;
+    kind: 'text';
+    id: string;
+    title: string;
+    seat?: string;
+    grab_level: 'grab1' | 'grab2' | 'grab3';
+    body: string;
+    windows: Array<{
+        id: string;
+        label: string;
+        body: string;
+    }>;
 }
 //# sourceMappingURL=types.d.ts.map

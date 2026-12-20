@@ -1,0 +1,7 @@
+//@version=5
+study("Legacy", overlay=true)
+x = iff(close > open, 1, 0)
+plot(close, transp=80)
+strategy.entry("L", strategy.long, when=close > open)
+flag = na(true)
+s = sma(close, 14)

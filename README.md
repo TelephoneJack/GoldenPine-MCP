@@ -1,119 +1,106 @@
 # GoldenPine MCP Server
 
-**Donate BTC**: bc1qx7yjzd9lmr8u2zzerrkh6mvnmw6zc4rj5aqsjg
+Pine Script v6 documentation MCP, plus Sconce-compatible Pine seat tools for Crystal Ball nests.
 
-Pine Script v6 Documentation MCP Server for Claude. Provides comprehensive function search, documentation access, and usage statistics for TradingView Pine Script development.
+Existing documentation tools stay compatible with GoldenPine 4.2.0. Version 4.3.0 adds local script checks, nest reports, audit scaffolds, and still indexing.
+
+Sconce contract: [docs/SCONCE_INTEGRATION.md](docs/SCONCE_INTEGRATION.md).
 
 ## Features
 
-- Function search across 500+ Pine Script v6 functions
-- Complete API documentation with syntax and parameters
-- Multi-return function documentation (tuple handling)
+- Function search across 546 Pine Script v6 functions
+- Complete API documentation with syntax, parameters, examples, and usage context
+- Multi-return function documentation
 - Usage statistics and performance tracking
-- Community-contributed examples and tutorials
+- `pine_check_script` structural checker for `.pine` files
+- `pine_project_report` and `pine_audit_scaffold` for Crystal Ball nests
+- `pine_still_manifest` and `pine_still_index` for grab1/grab2/grab3 still coverage
+
+## Tools
+
+### Pine Script v6 documentation (unchanged)
+
+| Tool | Purpose |
+|------|---------|
+| `search_functions` | Search by name, keyword, or description |
+| `get_function_details` | Full record for one function |
+| `list_modules` | List namespaces |
+| `list_module_functions` | Lightweight family listing |
+| `server_status` | Database health |
+| `get_usage_stats` | Session metrics |
+
+### Pine seat tools
+
+| Tool | Purpose |
+|------|---------|
+| `pine_check_script` | Line-numbered v6 structural check |
+| `pine_project_report` | Nest report, version diff, still checklist |
+| `pine_audit_scaffold` | `audit.md` + `plan.md` scaffold |
+| `pine_still_manifest` | Still coverage for one nest |
+| `pine_still_index` | Still coverage across nests |
 
 ## Installation
 
-### Claude Desktop Installation
-
-**Method 1: MCPB Bundle (Recommended)**
-
-1. Download `goldenpine-mcp-server.mcpb` from Releases
-2. Move to Claude configuration directory:
-   - macOS: `~/Library/Application Support/Claude/`
-   - Windows: `%APPDATA%\Claude\`
-3. Restart Claude Desktop
-4. Verify installation in Claude tools menu
-
-**Method 2: From ZIP**
-
-1. Download `goldenpine-mcp-server.zip` from Releases
-2. Rename file extension from `.zip` to `.mcpb`
-3. Move to Claude configuration directory (see paths above)
-4. Restart Claude Desktop
-
-Note: `.mcpb` format is Claude's MCP Bundle format (renamed ZIP file).
-
-### Manual Installation
-
 ```bash
-git clone https://github.com/TelephoneJack/goldenpine-mcp.git
-cd goldenpine-mcp
-bun install
-bun run build
+git clone https://github.com/TelephoneJack/GoldenPine-MCP.git
+cd GoldenPine-MCP
+npm install
+npm run build
 ```
 
-Configure Claude Desktop (`claude_desktop_config.json`):
+Claude Desktop (`claude_desktop_config.json`):
 
 ```json
 {
   "mcpServers": {
     "goldenpine": {
-      "command": "bun",
-      "args": ["run", "/absolute/path/to/goldenpine-mcp-server/dist/server.js"]
+      "command": "node",
+      "args": ["/absolute/path/to/GoldenPine-MCP/dist/index.js"]
     }
   }
 }
 ```
 
-Restart Claude Desktop.
+Sconce child MCP setup, seat keys, and tool schemas: [docs/SCONCE_INTEGRATION.md](docs/SCONCE_INTEGRATION.md).
+
+Set `PINE_PROJECT_ROOT` to the Crystal Ball product tree when nest tools should read `indicators/`.
+
+## Tests
+
+```bash
+npm test
+```
+
+The suite uses Node's test runner. It covers the v6 docs tools and the new Pine seat tools. It does not use a browser.
 
 ## Usage
 
-Query Pine Script functions through Claude:
-
-```
+```text
 "Search for moving average functions"
 "Show me ta.sma documentation"
-"What parameters does ta.rsi accept?"
-"Find functions for volume analysis"
+"Check fixtures/pine/good_v6.pine with pine_check_script"
+"Report still coverage for indicators/MAPs/MAPs.Pro"
 ```
 
-## Technical Specifications
+## Repository structure
 
-**Language**: TypeScript/JavaScript  
-**Runtime**: Bun  
-**Protocol**: Model Context Protocol (MCP)  
-**Target**: Claude Desktop  
-**Pine Script Version**: v6
-
-## Repository Structure
-
-```
-goldenpine-mcp-server/
-├── src/                 # Source code
-├── dist/                # Compiled output
+```text
+GoldenPine-MCP/
+├── src/                 # TypeScript source
+├── dist/                # Compiled MCP server
+├── data/                # Pine Script v6 function database
+├── docs/                # Sconce integration contract
+├── fixtures/            # Checker and nest fixtures
+├── tests/               # Fast unit tests
 ├── examples/            # Community examples
-│   ├── trend-indicators/
-│   ├── momentum-indicators/
-│   └── volume-analysis/
 ├── tutorials/           # Learning guides
-│   ├── beginner/
-│   ├── intermediate/
-│   └── advanced/
 └── edge-cases/          # Common errors and solutions
 ```
 
 ## Contributing
 
-Community contributions accepted for:
-- Usage examples
-- Tutorials
-- Edge case documentation
-- Bug reports
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for submission guidelines and formatting requirements.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
 MIT
-
-## Support
-
-**Issues**: GitHub Issues  
-**Documentation**: [Link to full documentation if applicable]
-
----
-
-**Project Status**: Active Development  
-**Maintainer**: TelephoneJack

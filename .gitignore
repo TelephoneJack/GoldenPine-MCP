@@ -80,7 +80,7 @@ out
 
 # Nuxt.js build / generate output
 .nuxt
-dist
+# dist is committed: this MCP ships compiled output.
 
 # Gatsby files
 .cache/

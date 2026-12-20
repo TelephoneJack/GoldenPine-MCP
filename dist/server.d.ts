@@ -1,5 +1,6 @@
+import { FunctionDatabase } from './database.js';
 /**
- * Pine Script MCP Server v4.1.2
+ * Pine Script MCP Server
  *
  * Provides comprehensive access to Pine Script v6 documentation with 500+ functions.
  * Features:
@@ -7,50 +8,92 @@
  * - Detailed function documentation with parameters, returns, and examples
  * - Module/namespace browsing (ta, math, array, strategy, etc.)
  * - Usage tracking and performance monitoring (Tier 1)
- *
- * Tools:
- * - search_functions: Search by name, keyword, or description
- * - get_function_details: Get complete documentation for specific functions
- * - list_modules: Browse all available namespaces
- * - server_status: View server health and database statistics
- * - get_usage_stats: View session usage metrics (optional)
+ * - Pine seat tools for Crystal Ball / Sconce: check, report, audit scaffold, still index
  */
 export declare class PineScriptMCPServer {
     private server;
     private database;
     constructor();
-    /**
-     * Setup MCP tool request handlers
-     * Must be called before server.connect()
-     */
     private setupToolHandlers;
-    /**
-     * Handle search_functions tool
-     */
-    private handleSearchFunctions;
-    /**
-     * Handle get_function_details tool
-     */
-    private handleGetFunctionDetails;
-    /**
-     * Handle list_modules tool
-     */
-    private handleListModules;
-    /**
-     * Handle server_status tool
-     */
-    private handleServerStatus;
-    /**
-     * Handle get_usage_stats tool
-     */
-    private handleGetUsageStats;
-    /**
-     * Initialize the server (load database)
-     */
+    handleSearchFunctions(args: any): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handleGetFunctionDetails(args: any): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handleListModules(): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handleListModuleFunctions(args: any): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handleServerStatus(): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handleGetUsageStats(): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handlePineCheckScript(args: any): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handlePineProjectReport(args: any): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handlePineAuditScaffold(args: any): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handlePineStillManifest(args: any): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
+    handlePineStillIndex(args: any): Promise<{
+        isError?: boolean;
+        content: {
+            type: string;
+            text: string;
+        }[];
+    }>;
     initialize(): Promise<void>;
-    /**
-     * Start the MCP server
-     */
+    getDatabase(): FunctionDatabase;
     start(): Promise<void>;
 }
 //# sourceMappingURL=server.d.ts.map
