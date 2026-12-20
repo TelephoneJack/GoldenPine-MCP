@@ -1,5 +1,5 @@
 // server.ts - MCP Server with Pine Script tools
-// GoldenPine MCP v4.3.0 - v6 docs plus Sconce Pine seat tools
+// GoldenPine MCP v4.3.1 - v6 docs plus Sconce Pine seat tools
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';

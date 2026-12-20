@@ -1,7 +1,7 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { PLOT_LIMIT } from '../version.js';
-import { resolveInsideRoot } from './paths.js';
+import { guardInsideRoot, resolveInsideRoot } from './paths.js';
 const PLOT_CALLS = ['plot', 'plotshape', 'plotchar', 'plotarrow', 'plotcandle', 'plotbar'];
 const TRANSP_FUNCS = ['bgcolor', 'fill', 'plot', 'plotarrow', 'plotchar', 'plotshape'];
 const STRATEGY_WHEN_FUNCS = [
@@ -277,7 +277,7 @@ export function checkPineSource(source, file = null) {
     };
 }
 export async function checkPineFile(filePath) {
-    const resolved = path.isAbsolute(filePath) ? filePath : resolveInsideRoot(filePath);
+    const resolved = path.isAbsolute(filePath) ? guardInsideRoot(filePath) : resolveInsideRoot(filePath);
     const source = await fs.readFile(resolved, 'utf-8');
     return checkPineSource(source, resolved);
 }

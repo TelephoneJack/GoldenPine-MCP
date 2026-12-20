@@ -25,6 +25,7 @@ export class FunctionDatabase {
         console.error('[DEBUG] FunctionDatabase.load() called');
         try {
             const possiblePaths = dataPath ? [dataPath] : [
+                path.join(__dirname, '..', 'data', 'pinescript_functions.json'),
                 path.join(__dirname, 'data', 'pinescript_functions.json'),
                 path.join(process.cwd(), 'data', 'pinescript_functions.json'),
                 path.join(process.cwd(), 'dist', 'data', 'pinescript_functions.json'),

@@ -1,7 +1,7 @@
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { checkPineFile, formatCheckReport } from './check.js';
-import { listDirSafe, nestPlanCandidates, parseVersion, pathExists, readTextIfExists, walkFiles, } from './paths.js';
+import { listDirSafe, nestPlanCandidates, parseVersion, pathExists, readTextIfExists, walkFiles, guardInsideRoot, } from './paths.js';
 import { buildStillManifest, formatStillManifest } from './stills.js';
 async function findLivePine(indicatorDir, version) {
     const indicatorRoot = path.join(indicatorDir, 'indicator');
@@ -200,7 +200,11 @@ export async function buildAuditScaffold(opts) {
     const planMarkdown = existingPlan ?? renderPlanMarkdown({ name: report.name, version });
     let wrote = false;
     if (opts.write) {
+        guardInsideRoot(reportDir);
+        guardInsideRoot(auditPath);
         await fs.mkdir(reportDir, { recursive: true });
+        guardInsideRoot(planDir);
+        guardInsideRoot(planPath);
         await fs.mkdir(planDir, { recursive: true });
         if (!(await pathExists(auditPath))) {
             await fs.writeFile(auditPath, auditMarkdown, 'utf-8');

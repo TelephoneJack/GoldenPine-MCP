@@ -8,6 +8,7 @@ import {
     pathExists,
     readTextIfExists,
     walkFiles,
+    guardInsideRoot,
     type ParsedVersion,
 } from './paths.js';
 import { buildStillManifest, formatStillManifest, type StillManifest } from './stills.js';
@@ -264,7 +265,11 @@ export async function buildAuditScaffold(opts: {
     const planMarkdown = existingPlan ?? renderPlanMarkdown({ name: report.name, version });
     let wrote = false;
     if (opts.write) {
+        guardInsideRoot(reportDir);
+        guardInsideRoot(auditPath);
         await fs.mkdir(reportDir, { recursive: true });
+        guardInsideRoot(planDir);
+        guardInsideRoot(planPath);
         await fs.mkdir(planDir, { recursive: true });
         if (!(await pathExists(auditPath))) {
             await fs.writeFile(auditPath, auditMarkdown, 'utf-8');

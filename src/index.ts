@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // index.ts - MCP Server Entry Point
-// GoldenPine MCP v4.3.0 - v6 docs plus Sconce Pine seat tools
+// GoldenPine MCP v4.3.1 - v6 docs plus Sconce Pine seat tools
 import { PineScriptMCPServer } from './server.js';
 import { SERVER_VERSION } from './version.js';
 

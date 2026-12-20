@@ -68,7 +68,7 @@ test('existing docs handlers keep markdown response shapes', async () => {
 
     const status = await server.handleServerStatus();
     assert.match(status.content[0].text, /Total Functions: 546/);
-    assert.match(status.content[0].text, /Server Version: 4\.3\.0/);
+    assert.match(status.content[0].text, /Server Version: 4\.3\.1/);
 
     const stats = await server.handleGetUsageStats();
     assert.match(stats.content[0].text, /\*\*Usage Statistics\*\*/);
